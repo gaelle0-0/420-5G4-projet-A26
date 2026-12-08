@@ -22,131 +22,61 @@ manière dont il fonctionne. Le reverse engineering s'applique notamment dans le
 de l'ingénierie mécanique, informatique, électronique, chimique, biologique et dans celui
 du design.
 
-## Différence développement - reverse engineering
+## Différence entre développement classique et reverse engineering
 
-Dans le développement logiciel classique, le développeur écrit du code source dans un
-langage comme le C ou le Java. Ce code est ensuite compilé pour produire un programme
-exécutable en binaire, que l'ordinateur peut exécuter. Le développeur connaît donc
-parfaitement le fonctionnement de son programme puisqu'il l'a lui-même conçu.
+Dans du developpement logiciel classique, un developpeur écrit du code source de facon traditionnel que ce soit dans n'importe quel language comme du c ou du Java. Le code qu'il vien d'écrire sera ensuite compilé pour produire un programme éxecutable en binaire qui va pouvoir être exécuter par l'ordinateur. Au finale, le dévelloppeur connait parfaitement le fonctionnement de son programme puisqu'il a tout concu lui-même.
 
-Le reverse engineering fait le chemin inverse. On part du binaire, sans avoir accès au code
-source, et on essaie de comprendre ce que fait le programme. Comme la compilation fait perdre
-beaucoup d'informations (noms de variables, commentaires, structure du code), il est
-impossible de retrouver exactement le code original. On obtient plutôt une approximation
-qu'il faut interpréter.
+Dans le reverse engineering, c'est complètement le chemin inverse qui est fait. Il faut d'abord partir du binaire puisequ'on a pas accès au code source puis on va ensuite essayer de comprendre ce que fait le programme. Puisque le code est refait à partir du binaire, la compilation fait perdre énormément d'information comme les nom de variables, les commentaires et la structure du code, il est donc impossible de retrouver exactement le code original. On va plutot obtenir une interprétatie de ce qui est supposer être le code source.
 
 Développement : code source → compilation → binaire
 Reverse engineering : binaire → désassemblage / décompilation → compréhension
 
-## Pourquoi faire du reverse engineering
+## Pourquoi utilisé le reverse engineering
 
-Le reverse engineering est utilisé dans plusieurs contextes en informatique.
+Il est utlise d'utiliser le reverse engineering dans plusieurs contexte différents d'informatiques:
 
-**Analyse de malwares** : lorsqu'un virus ou un rançongiciel est découvert, les chercheurs en
-sécurité n'ont évidemment pas accès à son code source. Ils doivent analyser le binaire pour
-comprendre ce qu'il fait, comment il se propage et comment le neutraliser. Par exemple, en
-2017, l'analyse du rançongiciel WannaCry a permis de découvrir un « kill switch » qui a
-ralenti sa propagation.
+**Analyse de malwares** : Il est utiliser en analyse de malware lorsqu'un virus ou ranconlogiciel est décourvert et que les chercheurs en sécurité doivent analyser le ninaire pour comprendre ce que fait le programme, comment il se propage et comment l'arrêter.
 
-**Recherche de vulnérabilités** : les experts en sécurité analysent des logiciels pour y
-trouver des failles avant que des pirates ne les exploitent. Plusieurs entreprises offrent
-d'ailleurs des récompenses (bug bounty) pour ce type de découverte.
+**Recherche de vulnérabilités** : Il est utilisé en recherche de vulnérabilité par les experts en sécurité qui analysent les logiciels pour trouver des failles et les corriger avant que des pirates ne les exploitent.
 
-**Interopérabilité** : pour qu'un logiciel puisse communiquer avec un autre ou lire ses
-fichiers, il faut parfois comprendre un format ou un protocole non documenté. C'est ainsi que
-le projet Samba permet à Linux de partager des fichiers avec Windows, ou que LibreOffice peut
-ouvrir des fichiers Word.
+**Interopérabilité** : Il est utilisé pour l'interopérabilité afin que les logiciels qui communiquent avec d'autres ou qui doivent lire les fichiers, puissse comprendre un format ou un protocole non documenter. C'est comme ca que LibreOffice peut ouvrir des fichiers Word.
 
-**Maintenance de vieux logiciels** : certaines entreprises utilisent encore des programmes
-dont le code source a été perdu ou dont le fournisseur n'existe plus. Le reverse engineering
-permet de les corriger ou de les migrer vers une technologie plus récente.
+**Maintenance de vieux logiciels** : Il est utilisé pour la maintenance de vieux logiciel dont l'entreprise qui l'utilise n'a plus accès a son code source parce qu'il a été perdu ou encore parce que le fournisseur n'existe plus. Ca permet de corriger ces programmes ou de les migrers vers une technologie plus récente.
 
-**Jeux vidéo et émulateurs** : les créateurs de mods analysent les jeux pour les modifier, et
-les émulateurs reproduisent le fonctionnement de vieilles consoles en étudiant leur matériel
-et leur logiciel.
+**Jeux vidéo et émulateurs** : Il est utilisé pour les jeux vidéos et émulateurs afin que les créateurs de mods analysent les jeux pour les modifers. Les émulateurs reproduisent le fonctionnement de vielles console en étudiant leur matériels et leur logiciel.
 
-## Du code source au binaire
+## Le processus du code source au binaire
 
-Pour comprendre le reverse engineering, il faut d'abord comprendre comment un programme est
-créé. Le développeur écrit du code source dans un langage lisible par un humain. Ce code doit
-ensuite être transformé pour que l'ordinateur puisse l'exécuter.
+Pour comprendre le reverse engineering, il faut comprendre le processus de créaion d'un programme. Un développeur écrit le code source dans un language qui est lisible par un humain. Ce code est ensuite transformer en code binaire pour être exécuter par un ordinateur.
 
-Pour un langage compilé comme le C ou le C++, cette transformation se fait en plusieurs
-étapes. Le compilateur traduit d'abord le code source en **assembleur**, un langage de bas
-niveau composé d'instructions simples (déplacer une valeur, additionner, comparer, sauter à
-une autre instruction). L'assembleur est ensuite converti en **code machine**, une suite
-d'octets que le processeur exécute directement. Le résultat final est un fichier binaire,
-comme un `.exe` sous Windows ou un fichier ELF sous Linux.
+Pour un language comme le c ou le c++, le processus se fait en plusieurs étapes. En premier, le compilateur traduit le code source en assembleur qui est un language de bas niveau et composer d'instructions simples. Ensuite, l'asssembleur est converti en code machine qui du code binaire que le processeur exécute directement. Finalement, on obtient un fichier binaire.
 
-Lors de cette transformation, beaucoup d'informations sont perdues : les noms de variables,
-les commentaires et souvent les noms de fonctions disparaissent. Le compilateur peut aussi
-réorganiser le code pour l'optimiser. C'est ce qui rend l'analyse d'un binaire C/C++
-difficile.
+Pendant ce processus, plusieurs informations comme les nom de variables, les commentaires et les noms de fonctions, sont perdus. Le compilateur peut réorganiser le code pour l'optimiser. La perte d'information est en grande partie ce qui rend le reverse engineering difficile.
 
-Les langages comme le **Java**, le **C# (.NET)** ou le **Python** fonctionnent
-différemment. Ils sont compilés en **bytecode**, un format intermédiaire exécuté par une
-machine virtuelle (la JVM pour Java, le CLR pour .NET). Ce bytecode conserve beaucoup plus
-d'informations, comme les noms de classes et de méthodes. Il est donc beaucoup plus facile à
-décompiler : des outils comme jadx ou ILSpy peuvent produire un code presque identique à
-l'original.
+Pour les language comme le Java, le C# (.NET) ou le Python, c'est un peu différent. Ils sont compiler en bytecode qui est un format intermédiaire exécuté par une machine virtuelle (JVVM pour Java et CLR pour .NET). Le bytecode conserve beaucoup plus d'informations comme les noms de classe ou encore les noms de méthodes. Il rend donc la décompilation plus facile grâce aux informations en plus. Il y a des outils comme jadx ou ILSpy qui sont capables de reproduire un code qui va être presque identique à celui d'origine.
 
 Code source (C) → Compilateur → Assembleur → Code machine (binaire)
 Code source (Java) → Compilateur → Bytecode → Machine virtuelle
 
 ## Analyse statique et dynamique
 
-Il existe deux grandes approches pour analyser un programme.
+Il y a deux approches principales pour analyser un programme.
 
-**L'analyse statique** consiste à étudier le programme sans l'exécuter. On utilise un
-**désassembleur**, qui convertit le code machine en instructions assembleur lisibles, et un
-**décompilateur**, qui tente de reconstruire un code ressemblant à du C. On peut ainsi
-parcourir les fonctions, repérer les chaînes de caractères et comprendre la logique générale
-du programme. L'avantage est qu'on peut analyser tout le code, même les parties qui ne
-s'exécutent que rarement. C'est aussi plus sécuritaire, puisque le programme n'est jamais
-lancé, ce qui est important lorsqu'on analyse un malware.
+**L'analyse statique** consiste à étudier le programme sans l'éxecuter. On utilise un désassembleur qui convertit le code machine en instructions assembleur lisibles pour nous et on utilise un décompilateur qui tente de reconstruire un code qui ressemble à du C. Avec ca, on peut parcourir les fonctions, repérer les chaines de caractère et comprendre la logique générale d'un programme. L'avantage de l'analyse statique c'est qu'on peut analyser tout le code, même ceux qui sont moins executer. Aussi, c'est plus sécuritaire parce qu'on a jamais à lancer le programme, ce qui sert énormément lors de l'analyse d'un malware.
 
-**L'analyse dynamique** consiste à exécuter le programme et à observer son comportement. On
-utilise un **débogueur**, qui permet de mettre le programme en pause à un endroit précis
-(point d'arrêt), d'exécuter les instructions une par une et de voir le contenu de la mémoire
-et des registres. On peut aussi surveiller les fichiers ouverts ou les connexions réseau.
-Cette approche permet de voir les vraies valeurs utilisées pendant l'exécution, ce qui est
-souvent plus simple que de les deviner.
+**L'analyse dynamique** consiste à exécuter le prigramme et à observer ce qu'il fait. On utilise un débogueur qui permet de mettre en pause le programme en utilisant des points d'arrêt à des endroit précis, d'éxecuter les instructions une par une et de voir le contenu de la mémoire et du registres. Aussi, on peut surveiller les fichier ouvert ou les connexions du réseau. L'avantage de l'analyse dynamique, c'est qu'on peut voir les vraies valeurs utililsé pendant l'exécution, ce qui rend le travaille plus simple à comparer de juste deviner les valeurs.
 
-En pratique, on combine les deux : l'analyse statique donne une vue d'ensemble, et l'analyse
-dynamique confirme ce qu'on a compris.
+Généralement, les deux sont utilisé : l'analyse staitque va nous donner une vue d'ensemble et l'analyse dynamique va nous confirmer ce qu'on a compris.
 
 ## Installation de Ghidra
 
-<!-- Commandes d'installation (Java requis), lancement (~150 mots) -->
-
-{{% notice info %}}
-Ghidra est gratuit et open source, développé par la NSA.
-{{% /notice %}}
-
 ## Premiers tests
 
-### Hello world
-
-<!-- Petit programme C, compilation avec gcc, ouverture dans Ghidra,
-     comparer le code décompilé au code original (~250 mots) -->
-
-### Trouver un mot de passe
-
-<!-- Programme C qui vérifie un mot de passe codé en dur, le retrouver avec
-     `strings` puis dans Ghidra (~200 mots) -->
+### Exemple
 
 ## Commandes et outils usuels
 
-<!-- strings, file, objdump -d, gdb, ltrace/strace (~150 mots) -->
-
 ## Les protections contre le reverse engineering
-
-<!-- Obfuscation, packers, anti-debug (~150 mots) -->
-
-{{% notice warning %}}
-Aspects légaux : licences (CLUF), droit d'auteur, exceptions pour l'interopérabilité.
-Ne faites du RE que sur des logiciels que vous avez le droit d'analyser.
-{{% /notice %}}
 
 ## Reverse engineering et IA
 
@@ -156,18 +86,3 @@ des semaines, et demandait beaucoup d'expertise. Aujourd'hui, l'IA peut explique
 fonctions, renommer des variables et même se connecter à des outils d'analyse comme Ghidra
 ou IDA Pro. Certaines analyses qui prenaient plusieurs jours se font maintenant en quelques
 heures.
-
-<!-- Ajouter : limites de l'IA (hallucinations, code obfusqué, besoin de vérifier) -->
-
-{{% notice tip %}}
-Toujours vérifier ce que l'IA explique en le comparant au code désassemblé.
-{{% /notice %}}
-
-## Intégration VS Code
-
-<!-- Extensions utiles : Hex Editor, C/C++ (débogage GDB) (~100 mots) -->
-
-## Alternatives à Ghidra
-
-<!-- IDA Pro, Binary Ninja, radare2 / Cutter, x64dbg, jadx (Android),
-     dnSpy/ILSpy (.NET) (~150 mots) -->
