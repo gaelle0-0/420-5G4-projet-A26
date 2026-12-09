@@ -7,16 +7,29 @@ weight = 3
 
 ## Objectif de l'atelier
 
-L'objectif de cet atelier est d'apprendre à: - Créer un programme simple - Décompiler ce programme - Constater des différences entre les 2 versions
+L'objectif de cet atelier est d'apprendre à:
+
+- Créer un programme simple
+- Décompiler ce programme
+- Constater des différences entre les 2 versions
+
 À la fin de l'atelier, une version corrigé du projet d'exercices sera fournie.
 
 ## Scénario pédagogique
 
 Pour cet atelier, on va utiliser un dépôt GitHub contenant la base du projet.
 Le but n’est pas de réécrire toute la simulation, mais de comprendre :
-...
 
-Vous allez donc: - Forker le projet pour pouvoir le modifer librement, - Utiliser un container Docker pour garantir que tout fonctionne, - Compiler et exécuter la simulation, - Effectuer des exercices guidés.
+1. Comment décompiler
+2. Analyser les changements
+3. bdfb
+
+Vous allez donc:
+
+- Forker le projet pour pouvoir le modifer librement,
+- Utiliser un container Docker pour garantir que tout fonctionne,
+- Compiler et exécuter la simulation,
+- Effectuer des exercices guidés.
 
 ## Étape 1 — Installation et configuration
 
@@ -44,6 +57,7 @@ Dans VS Code:
 2. Tapez : Dev Containers: Open Folder in Container
 3. VS Code va construire l'image Docker automatiquement
 
+![Dev Containers](/static/images/devContainers.png)
 Vous pouvez aussi utiliser "Rebuild and Reopen in Container" si le container existe déjà.
 
 ### 1.2 Dockerfile utilisé

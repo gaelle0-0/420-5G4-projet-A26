@@ -5,15 +5,7 @@ weight = 2
 
 # Le Reverse Engineering
 
-Ici, on va voir le reverse engineering appliqué au logiciel, ce qui n'est qu'un
-sous-ensemble de ce que couvre le reverse engineering. On va voir ce que c'est, pourquoi on
-l'utilise, comment un programme passe du code source au binaire, et comment on peut faire le
-chemin inverse avec des outils comme Ghidra. On va aussi aborder les protections utilisées
-pour empêcher l'analyse, l'impact de l'intelligence artificielle sur le domaine, ainsi que
-les aspects légaux à respecter. Le but est de comprendre comment analyser un programme dont
-on n'a pas le code source.
-
-## Qu'est-ce que le reverse engineering
+## 1. Qu'est-ce que le reverse engineering
 
 Le reverse engineering, ou rétro-ingénierie en français, est une méthode qui tente
 d'expliquer, par déduction et analyse systémique, comment un mécanisme, un dispositif, un
@@ -22,7 +14,7 @@ manière dont il fonctionne. Le reverse engineering s'applique notamment dans le
 de l'ingénierie mécanique, informatique, électronique, chimique, biologique et dans celui
 du design.
 
-## Différence entre développement classique et reverse engineering
+## 2. Différence entre développement classique et reverse engineering
 
 Dans du developpement logiciel classique, un developpeur écrit du code source de facon traditionnel que ce soit dans n'importe quel language comme du c ou du Java. Le code qu'il vien d'écrire sera ensuite compilé pour produire un programme éxecutable en binaire qui va pouvoir être exécuter par l'ordinateur. Au finale, le dévelloppeur connait parfaitement le fonctionnement de son programme puisqu'il a tout concu lui-même.
 
@@ -31,7 +23,7 @@ Dans le reverse engineering, c'est complètement le chemin inverse qui est fait.
 Développement : code source → compilation → binaire
 Reverse engineering : binaire → désassemblage / décompilation → compréhension
 
-## Pourquoi utilisé le reverse engineering
+## 3. Utilité du reverse engineering
 
 Il est utlise d'utiliser le reverse engineering dans plusieurs contexte différents d'informatiques:
 
@@ -45,7 +37,7 @@ Il est utlise d'utiliser le reverse engineering dans plusieurs contexte différe
 
 **Jeux vidéo et émulateurs** : Il est utilisé pour les jeux vidéos et émulateurs afin que les créateurs de mods analysent les jeux pour les modifers. Les émulateurs reproduisent le fonctionnement de vielles console en étudiant leur matériels et leur logiciel.
 
-## Le processus du code source au binaire
+## 4. Le processus du code source jusqu'au binaire
 
 Pour comprendre le reverse engineering, il faut comprendre le processus de créaion d'un programme. Un développeur écrit le code source dans un language qui est lisible par un humain. Ce code est ensuite transformer en code binaire pour être exécuter par un ordinateur.
 
@@ -58,7 +50,7 @@ Pour les language comme le Java, le C# (.NET) ou le Python, c'est un peu différ
 Code source (C) → Compilateur → Assembleur → Code machine (binaire)
 Code source (Java) → Compilateur → Bytecode → Machine virtuelle
 
-## Analyse statique et dynamique
+## 5. Analyse statique et dynamique
 
 Il y a deux approches principales pour analyser un programme.
 
@@ -68,17 +60,17 @@ Il y a deux approches principales pour analyser un programme.
 
 Généralement, les deux sont utilisé : l'analyse staitque va nous donner une vue d'ensemble et l'analyse dynamique va nous confirmer ce qu'on a compris.
 
-## Installation de Ghidra
+## 6. Installation de Ghidra
 
-## Premiers tests
+## 7. Premiers tests
 
-### Exemple
+### 8. Exemple
 
-## Commandes et outils usuels
+## 9. Commandes et outils usuels
 
-## Les protections contre le reverse engineering
+## 10. Les protections contre le reverse engineering
 
-## Reverse engineering et IA
+## 11. Reverse engineering et IA
 
 Depuis l'arrivée de l'IA, le reverse engineering est devenu plus rapide et plus accessible.
 Auparavant, il fallait analyser le code manuellement, ce qui pouvait prendre des jours, voire
@@ -86,3 +78,11 @@ des semaines, et demandait beaucoup d'expertise. Aujourd'hui, l'IA peut explique
 fonctions, renommer des variables et même se connecter à des outils d'analyse comme Ghidra
 ou IDA Pro. Certaines analyses qui prenaient plusieurs jours se font maintenant en quelques
 heures.
+
+## 12. Conclusion
+
+## 13. Sources
+
+- https://fr.wikipedia.org/wiki/R%C3%A9tro-ing%C3%A9nierie
+- https://csi.ift.ulaval.ca/posts/reverse_engineering/
+- https://kaizen-solutions.net/kaizen-insights/articles-et-conseils-de-nos-experts/comprendre-et-utiliser-le-reverse-engineering/
